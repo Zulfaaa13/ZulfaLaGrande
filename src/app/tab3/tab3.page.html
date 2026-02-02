@@ -1,0 +1,196 @@
+<ion-header [translucent]="false" class="header-pink">
+  <ion-toolbar class="toolbar-pink">
+    <ion-title class="title-pink">
+      <div class="header-content">
+        <ion-icon name="calendar-outline" class="header-icon"></ion-icon>
+        <span>Pendaftaran</span>
+      </div>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="content-pink">
+  <div class="booking-container">
+    <!-- Header Section -->
+    <div class="booking-header">
+      <h2 class="booking-title">
+        <ion-icon name="calendar-outline" class="title-icon"></ion-icon>
+        Form Pendaftaran Booking
+      </h2>
+      <p class="booking-subtitle">Isi form di bawah ini untuk melakukan booking layanan</p>
+    </div>
+
+    <!-- Booking Form -->
+    <form [formGroup]="bookingForm" (ngSubmit)="onSubmit()" class="booking-form">
+      <ion-card class="form-card">
+        <ion-card-content>
+          <!-- Nama Lengkap -->
+          <ion-item class="form-item" lines="none">
+            <ion-label position="stacked" class="form-label">
+              <ion-icon name="person-outline" class="label-icon"></ion-icon>
+              Nama Lengkap <span class="required">*</span>
+            </ion-label>
+            <ion-input
+              type="text"
+              formControlName="nama"
+              placeholder="Masukkan nama lengkap"
+              class="form-input"
+              [class.invalid]="isFieldInvalid('nama')">
+            </ion-input>
+          </ion-item>
+          <div class="error-message" *ngIf="isFieldInvalid('nama')">
+            Nama lengkap harus diisi
+          </div>
+
+          <!-- No. Telepon -->
+          <ion-item class="form-item" lines="none">
+            <ion-label position="stacked" class="form-label">
+              <ion-icon name="call-outline" class="label-icon"></ion-icon>
+              No. Telepon <span class="required">*</span>
+            </ion-label>
+            <ion-input
+              type="tel"
+              formControlName="telepon"
+              placeholder="08xxxxxxxxxx"
+              class="form-input"
+              [class.invalid]="isFieldInvalid('telepon')">
+            </ion-input>
+          </ion-item>
+          <div class="error-message" *ngIf="isFieldInvalid('telepon')">
+            No. telepon harus diisi dan minimal 10 digit
+          </div>
+
+          <!-- Email -->
+          <ion-item class="form-item" lines="none">
+            <ion-label position="stacked" class="form-label">
+              <ion-icon name="mail-outline" class="label-icon"></ion-icon>
+              Email <span class="required">*</span>
+            </ion-label>
+            <ion-input
+              type="email"
+              formControlName="email"
+              placeholder="nama@email.com"
+              class="form-input"
+              [class.invalid]="isFieldInvalid('email')">
+            </ion-input>
+          </ion-item>
+          <div class="error-message" *ngIf="isFieldInvalid('email')">
+            Email harus diisi dengan format yang benar
+          </div>
+
+          <!-- Pilih Layanan -->
+          <ion-item class="form-item" lines="none">
+            <ion-label position="stacked" class="form-label">
+              <ion-icon name="cut-outline" class="label-icon"></ion-icon>
+              Pilih Layanan <span class="required">*</span>
+            </ion-label>
+            <ion-select
+              formControlName="layanan"
+              placeholder="Pilih layanan yang diinginkan"
+              class="form-select"
+              [class.invalid]="isFieldInvalid('layanan')">
+              <ion-select-option *ngFor="let service of services" [value]="service.id">
+                {{ service.name }} - {{ service.price }}
+              </ion-select-option>
+            </ion-select>
+          </ion-item>
+          <div class="error-message" *ngIf="isFieldInvalid('layanan')">
+            Silakan pilih layanan
+          </div>
+
+          <!-- Tanggal -->
+          <ion-item class="form-item" lines="none">
+            <ion-label position="stacked" class="form-label">
+              <ion-icon name="calendar-outline" class="label-icon"></ion-icon>
+              Tanggal Booking <span class="required">*</span>
+            </ion-label>
+            <ion-datetime
+              formControlName="tanggal"
+              [min]="minDate"
+              [max]="maxDate"
+              display-format="DD MMM YYYY"
+              picker-format="DD MMM YYYY"
+              placeholder="Pilih tanggal"
+              class="form-datetime"
+              [class.invalid]="isFieldInvalid('tanggal')"
+              presentation="date"
+              done-text="Pilih"
+              cancel-text="Batal">
+            </ion-datetime>
+          </ion-item>
+          <div class="error-message" *ngIf="isFieldInvalid('tanggal')">
+            Tanggal booking harus diisi
+          </div>
+
+          <!-- Waktu -->
+          <ion-item class="form-item" lines="none">
+            <ion-label position="stacked" class="form-label">
+              <ion-icon name="time-outline" class="label-icon"></ion-icon>
+              Waktu Booking <span class="required">*</span>
+            </ion-label>
+            <ion-select
+              formControlName="waktu"
+              [placeholder]="availableTimes.length === 0 ? 'Tidak ada waktu tersedia untuk tanggal ini' : 'Pilih waktu'"
+              class="form-select"
+              [class.invalid]="isFieldInvalid('waktu')"
+              [disabled]="availableTimes.length === 0">
+              <ion-select-option *ngFor="let time of availableTimes" [value]="time">
+                {{ time }}
+              </ion-select-option>
+            </ion-select>
+          </ion-item>
+          <div class="error-message" *ngIf="isFieldInvalid('waktu')">
+            Waktu booking harus diisi
+          </div>
+          <div class="info-message" *ngIf="availableTimes.length === 0 && bookingForm.get('tanggal')?.value">
+            <ion-icon name="information-circle-outline"></ion-icon>
+            Tidak ada waktu tersedia untuk tanggal yang dipilih. Silakan pilih tanggal lain.
+          </div>
+
+          <!-- Catatan -->
+          <ion-item class="form-item" lines="none">
+            <ion-label position="stacked" class="form-label">
+              <ion-icon name="document-text-outline" class="label-icon"></ion-icon>
+              Catatan (Opsional)
+            </ion-label>
+            <ion-textarea
+              formControlName="catatan"
+              placeholder="Tambahkan catatan atau permintaan khusus"
+              rows="4"
+              class="form-textarea">
+            </ion-textarea>
+          </ion-item>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Submit Button -->
+      <div class="submit-container">
+        <ion-button
+          type="submit"
+          expand="block"
+          class="submit-button"
+          [disabled]="bookingForm.invalid || isSubmitting">
+          <span class="button-content">
+            <ion-icon name="checkmark-circle" *ngIf="!isSubmitting"></ion-icon>
+            <ion-spinner name="crescent" *ngIf="isSubmitting"></ion-spinner>
+            <span class="button-text">{{ isSubmitting ? 'Mengirim...' : 'Kirim Pendaftaran' }}</span>
+          </span>
+        </ion-button>
+      </div>
+    </form>
+
+    <!-- Success Message -->
+    <ion-card class="success-card" *ngIf="showSuccess">
+      <ion-card-content>
+        <div class="success-content">
+          <ion-icon name="checkmark-circle" class="success-icon"></ion-icon>
+          <h3>Pendaftaran Berhasil!</h3>
+          <p>Terima kasih telah melakukan booking. Kami akan menghubungi Anda segera untuk konfirmasi.</p>
+          <ion-button fill="outline" (click)="resetForm()" class="reset-button">
+            Buat Booking Baru
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

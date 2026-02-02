@@ -1,0 +1,215 @@
+<ion-header [translucent]="false" class="header-pink">
+  <ion-toolbar class="toolbar-pink">
+    <ion-title class="title-pink">
+      <div class="header-content">
+        <ion-icon name="information-circle-outline" class="header-icon"></ion-icon>
+        <span>Tentang</span>
+      </div>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="content-pink">
+  <!-- Hero Section -->
+  <div class="about-hero">
+    <div class="hero-content">
+      <img src="assets/logo/logozulfa.png" alt="Zulfa La Grande Logo" class="hero-logo">
+      <h1 class="hero-title">{{ salonInfo.name }}</h1>
+      <p class="hero-subtitle">{{ salonInfo.tagline }}</p>
+    </div>
+  </div>
+
+  <!-- About Section -->
+  <div class="about-section">
+    <ion-card class="info-card">
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="information-circle-outline"></ion-icon>
+          Tentang Kami
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p>{{ salonInfo.description }}</p>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Vision Section -->
+    <ion-card class="info-card">
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="eye-outline"></ion-icon>
+          Visi
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p class="vision-text">{{ salonInfo.vision }}</p>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Mission Section -->
+    <ion-card class="info-card">
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="flag-outline"></ion-icon>
+          Misi
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ul class="mission-list">
+          <li *ngFor="let mission of salonInfo.mission">
+            <ion-icon name="checkmark-circle-outline"></ion-icon>
+            <span>{{ mission }}</span>
+          </li>
+        </ul>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Contact Information -->
+    <ion-card class="info-card">
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="location-outline"></ion-icon>
+          Lokasi & Kontak
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="contact-item" (click)="openMap()">
+          <ion-icon name="location"></ion-icon>
+          <div>
+            <strong>Alamat</strong>
+            <p>{{ salonInfo.address }}</p>
+          </div>
+        </div>
+
+        <div class="contact-item" (click)="callPhone()">
+          <ion-icon name="call"></ion-icon>
+          <div>
+            <strong>Telepon</strong>
+            <p>{{ salonInfo.phone }}</p>
+          </div>
+        </div>
+
+        <div class="contact-item" (click)="sendEmail()">
+          <ion-icon name="mail"></ion-icon>
+          <div>
+            <strong>Email</strong>
+            <p>{{ salonInfo.email }}</p>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Operating Hours -->
+    <ion-card class="info-card">
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="time-outline"></ion-icon>
+          Jam Operasional
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="hours-item">
+          <span class="day">Senin - Jumat</span>
+          <span class="time">{{ salonInfo.hours.weekdays }}</span>
+        </div>
+        <div class="hours-item">
+          <span class="day">Sabtu - Minggu</span>
+          <span class="time">{{ salonInfo.hours.weekend }}</span>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Social Media -->
+    <ion-card class="info-card">
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="share-social-outline"></ion-icon>
+          Media Sosial
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="social-item">
+          <ion-icon name="logo-instagram"></ion-icon>
+          <span>{{ salonInfo.socialMedia.instagram }}</span>
+        </div>
+        <div class="social-item">
+          <ion-icon name="logo-facebook"></ion-icon>
+          <span>{{ salonInfo.socialMedia.facebook }}</span>
+        </div>
+        <div class="social-item" (click)="openWhatsApp()">
+          <ion-icon name="logo-whatsapp"></ion-icon>
+          <span>{{ salonInfo.socialMedia.whatsapp }}</span>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Team Section -->
+    <ion-card class="info-card team-card">
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="people-outline"></ion-icon>
+          Tim Kami
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="team-intro">
+          <p>Tim profesional kami siap memberikan pelayanan terbaik untuk kecantikan Anda.</p>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Employee Cards -->
+    <div class="employees-section">
+      <div class="employee-card" *ngFor="let employee of employees">
+        <div class="employee-header">
+          <div class="employee-avatar">
+            <img *ngIf="employee.imageUrl" [src]="employee.imageUrl" [alt]="employee.name"
+              (error)="employee.imageUrl = ''" />
+            <ion-icon *ngIf="!employee.imageUrl" [name]="employee.image"></ion-icon>
+          </div>
+          <div class="employee-info">
+            <h3 class="employee-name">{{ employee.name }}</h3>
+            <p class="employee-position">{{ employee.position }}</p>
+          </div>
+        </div>
+
+        <div class="employee-details">
+          <div class="detail-item">
+            <ion-icon name="time-outline"></ion-icon>
+            <div>
+              <strong>Pengalaman</strong>
+              <span>{{ employee.experience }}</span>
+            </div>
+          </div>
+
+          <div class="detail-item">
+            <ion-icon name="briefcase-outline"></ion-icon>
+            <div>
+              <strong>Spesialisasi</strong>
+              <div class="specialization-tags">
+                <span class="tag" *ngFor="let spec of employee.specialization">{{ spec }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-item">
+            <ion-icon name="star-outline"></ion-icon>
+            <div>
+              <strong>Keahlian</strong>
+              <div class="skills-list">
+                <span class="skill" *ngFor="let skill of employee.skills">{{ skill }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="employee-bio">
+          <p>{{ employee.bio }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Spacing -->
+  <div class="bottom-spacing"></div>
+</ion-content>

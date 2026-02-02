@@ -1,0 +1,126 @@
+<ion-header [translucent]="false" class="header-pink">
+  <ion-toolbar class="toolbar-pink">
+    <ion-title class="title-pink">
+      <div class="header-content">
+        <ion-icon name="time-outline" class="header-icon"></ion-icon>
+        <span>Antrian</span>
+      </div>
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="refreshBookings()" [disabled]="isLoading">
+        <ion-icon slot="icon-only" name="refresh-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="content-pink">
+  <!-- Filter Section -->
+  <div class="filter-section">
+    <ion-segment [(ngModel)]="selectedFilter" (ionChange)="filterBookings()" class="filter-segment">
+      <ion-segment-button value="all">
+        <ion-label>Semua</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="booked">
+        <ion-label>Terbooking</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="in_progress">
+        <ion-label>Berlangsung</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="completed">
+        <ion-label>Selesai</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-container" *ngIf="isLoading && bookings.length === 0">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Memuat data antrian...</p>
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-container" *ngIf="!isLoading && filteredBookings.length === 0">
+    <ion-icon name="calendar-outline" class="empty-icon"></ion-icon>
+    <h3>Tidak Ada Antrian</h3>
+    <p *ngIf="selectedFilter === 'all'">
+      Anda belum memiliki booking. Silakan daftar di halaman Pendaftaran.
+    </p>
+    <p *ngIf="selectedFilter !== 'all'">
+      Tidak ada booking dengan status {{ getStatusLabel(selectedFilter) }}.
+    </p>
+    <ion-button fill="outline" routerLink="/tabs/tab3" class="empty-button">
+      <ion-icon name="calendar-outline" slot="start"></ion-icon>
+      Buat Booking
+    </ion-button>
+  </div>
+
+  <!-- Booking List -->
+  <div class="bookings-container" *ngIf="!isLoading && filteredBookings.length > 0">
+    <ion-card 
+      *ngFor="let booking of filteredBookings" 
+      class="booking-card"
+      [class.booked]="booking.status === 'booked'"
+      [class.in-progress]="booking.status === 'in_progress'"
+      [class.completed]="booking.status === 'completed'">
+      <ion-card-content>
+        <!-- Header -->
+        <div class="booking-header">
+          <div class="booking-info">
+            <h3 class="booking-service">{{ booking.layanan_nama }}</h3>
+            <div class="booking-date-time">
+              <ion-icon name="calendar-outline"></ion-icon>
+              <span>{{ formatDate(booking.tanggal) }}</span>
+              <ion-icon name="time-outline"></ion-icon>
+              <span>{{ booking.waktu }}</span>
+              <span *ngIf="booking.status === 'in_progress'" class="estimated-end">
+                - {{ getEstimatedEndTime(booking) }}
+              </span>
+            </div>
+          </div>
+          <ion-badge [color]="getStatusColor(booking.status)" class="status-badge">
+            {{ getStatusLabel(booking.status) }}
+          </ion-badge>
+        </div>
+
+        <!-- Details -->
+        <div class="booking-details">
+          <div class="detail-item">
+            <ion-icon name="person-outline"></ion-icon>
+            <span>{{ booking.nama }}</span>
+          </div>
+          <div class="detail-item">
+            <ion-icon name="call-outline"></ion-icon>
+            <span>{{ booking.telepon }}</span>
+          </div>
+          <div class="detail-item">
+            <ion-icon name="mail-outline"></ion-icon>
+            <span>{{ booking.email }}</span>
+          </div>
+          <div class="detail-item" *ngIf="booking.catatan">
+            <ion-icon name="document-text-outline"></ion-icon>
+            <span class="catatan-text">{{ booking.catatan }}</span>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="booking-footer">
+          <div class="booking-id">
+            <span>ID: #{{ booking.id }}</span>
+          </div>
+          <div class="booking-date-created">
+            <ion-icon name="time-outline"></ion-icon>
+            <span>{{ formatDateTime(booking.created_at) }}</span>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Refresh Indicator -->
+  <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+</ion-content>
+
+

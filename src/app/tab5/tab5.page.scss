@@ -1,0 +1,822 @@
+// Pink Theme Colors
+$primary-pink: #FF69B4;
+$light-pink: #FFB6C1;
+$dark-pink: #FF1493;
+$pink-gradient-start: #FFB6C1;
+$pink-gradient-end: #FF69B4;
+$text-light: #FFFFFF;
+$text-dark: #1A1A1A;
+$text-medium: #4A4A4A;
+$card-bg: #FFFFFF;
+$shadow-pink: rgba(255, 105, 180, 0.15);
+$border-light: #E8E8E8;
+
+.header-pink {
+  --background: transparent;
+  
+  .toolbar-pink {
+    --background: linear-gradient(135deg, $pink-gradient-start 0%, $pink-gradient-end 100%);
+    --color: $text-light;
+    --opacity: 1;
+    --border-width: 0;
+    box-shadow: 0 2px 8px $shadow-pink;
+    background: linear-gradient(135deg, $pink-gradient-start 0%, $pink-gradient-end 100%);
+    opacity: 1;
+  }
+
+  .title-pink {
+    font-weight: 600;
+    font-size: 1.2rem;
+    letter-spacing: 0.5px;
+    color: $text-light !important;
+    opacity: 1 !important;
+  }
+
+  .header-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    opacity: 1;
+
+    .header-icon {
+      font-size: 1.5rem;
+      color: $text-light !important;
+      opacity: 1 !important;
+    }
+
+    span {
+      color: $text-light !important;
+      font-weight: 600;
+      opacity: 1 !important;
+    }
+  }
+}
+
+.content-pink {
+  --background: linear-gradient(180deg, #FFF5F8 0%, #FFE8ED 50%, #FFE4E1 100%);
+}
+
+.about-hero {
+  background: linear-gradient(135deg, $pink-gradient-start 0%, $pink-gradient-end 100%);
+  padding: 50px 20px 40px;
+  margin: 0;
+  border-radius: 0 0 40px 40px;
+  box-shadow: 0 4px 20px $shadow-pink;
+  text-align: center;
+  color: $text-light;
+
+  .hero-content {
+    .hero-logo {
+      width: 120px;
+      height: 120px;
+      object-fit: contain;
+      margin: 0 auto 20px;
+      display: block;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      animation: float 4s ease-in-out infinite;
+    }
+    .hero-icon {
+      font-size: 3.5rem;
+      margin-bottom: 16px;
+      animation: sparkle 2s ease-in-out infinite;
+    }
+
+    .hero-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 0 0 12px 0;
+      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.2);
+      letter-spacing: 0.5px;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      margin: 0;
+      opacity: 0.98;
+      font-weight: 400;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.15);
+    }
+  }
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2) rotate(180deg);
+    opacity: 0.8;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.about-section {
+  padding: 24px 16px;
+}
+
+.info-card {
+  margin: 0 0 20px 0;
+  border-radius: 20px;
+  box-shadow: 0 2px 12px $shadow-pink;
+  background: $card-bg;
+  border: 1px solid rgba(255, 182, 193, 0.2);
+
+  ion-card-header {
+    padding: 20px 20px 12px;
+
+    ion-card-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: $text-dark;
+
+      ion-icon {
+        font-size: 1.5rem;
+        color: $primary-pink;
+      }
+    }
+  }
+
+  ion-card-content {
+    padding: 12px 20px 20px;
+  }
+}
+
+.vision-text {
+  font-size: 0.95rem;
+  color: $text-dark;
+  line-height: 1.7;
+  margin: 0;
+  text-align: justify;
+  font-weight: 400;
+}
+
+.mission-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid $border-light;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    ion-icon {
+      font-size: 1.3rem;
+      color: $primary-pink;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    span {
+      font-size: 0.95rem;
+      color: $text-dark;
+      line-height: 1.6;
+      flex: 1;
+    }
+  }
+}
+
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid $border-light;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:active {
+    opacity: 0.7;
+  }
+
+  ion-icon {
+    font-size: 1.5rem;
+    color: $primary-pink;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
+  div {
+    flex: 1;
+
+    strong {
+      display: block;
+      font-size: 0.9rem;
+      color: $text-dark;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: $text-medium;
+      line-height: 1.5;
+    }
+  }
+}
+
+.hours-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid $border-light;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  .day {
+    font-size: 0.95rem;
+    color: $text-dark;
+    font-weight: 500;
+  }
+
+  .time {
+    font-size: 0.95rem;
+    color: $primary-pink;
+    font-weight: 600;
+  }
+}
+
+.social-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid $border-light;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:active {
+    opacity: 0.7;
+  }
+
+  ion-icon {
+    font-size: 1.8rem;
+    color: $primary-pink;
+  }
+
+  span {
+    font-size: 0.95rem;
+    color: $text-dark;
+    font-weight: 500;
+  }
+}
+
+.bottom-spacing {
+  height: 24px;
+}
+
+// Team Section
+.team-card {
+  margin-bottom: 24px !important;
+  
+  .team-intro {
+    p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: $text-medium;
+      line-height: 1.6;
+      text-align: center;
+      font-style: italic;
+    }
+  }
+}
+
+.employees-section {
+  padding: 0 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.employee-card {
+  background: $card-bg;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 4px 16px $shadow-pink;
+  border: 1px solid rgba(255, 182, 193, 0.2);
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 105, 180, 0.25);
+  }
+
+  .employee-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid rgba(255, 182, 193, 0.3);
+
+    .employee-avatar {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, $primary-pink 0%, $dark-pink 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(255, 105, 180, 0.3);
+      flex-shrink: 0;
+      overflow: hidden;
+      position: relative;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+        display: block;
+      }
+
+      ion-icon {
+        font-size: 2.5rem;
+        color: $text-light;
+        z-index: 1;
+      }
+    }
+
+    .employee-info {
+      flex: 1;
+
+      .employee-name {
+        margin: 0 0 6px 0;
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: $text-dark;
+        letter-spacing: 0.3px;
+      }
+
+      .employee-position {
+        margin: 0;
+        font-size: 0.9rem;
+        color: $primary-pink;
+        font-weight: 600;
+      }
+    }
+  }
+
+  .employee-details {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 16px;
+
+    .detail-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+
+      ion-icon {
+        font-size: 1.4rem;
+        color: $primary-pink;
+        margin-top: 2px;
+        flex-shrink: 0;
+      }
+
+      div {
+        flex: 1;
+
+        strong {
+          display: block;
+          font-size: 0.85rem;
+          color: $text-medium;
+          margin-bottom: 6px;
+          font-weight: 600;
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+        }
+
+        span {
+          font-size: 0.95rem;
+          color: $text-dark;
+          font-weight: 500;
+        }
+
+        .specialization-tags {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+          margin-top: 4px;
+
+          .tag {
+            display: inline-block;
+            padding: 4px 10px;
+            background: rgba(255, 105, 180, 0.1);
+            color: $primary-pink;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border: 1px solid rgba(255, 105, 180, 0.2);
+          }
+        }
+
+        .skills-list {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+          margin-top: 4px;
+
+          .skill {
+            display: inline-block;
+            padding: 4px 10px;
+            background: linear-gradient(135deg, rgba(255, 105, 180, 0.15) 0%, rgba(255, 20, 147, 0.15) 100%);
+            color: $dark-pink;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid rgba(255, 20, 147, 0.3);
+          }
+        }
+      }
+    }
+  }
+
+  .employee-bio {
+    padding-top: 16px;
+    border-top: 1px solid $border-light;
+    margin-top: 4px;
+
+    p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: $text-medium;
+      line-height: 1.7;
+      text-align: justify;
+      font-style: italic;
+    }
+  }
+}
+
+// Responsive Design for Employees
+@media (min-width: 768px) {
+  .team-card {
+    margin-bottom: 32px !important;
+
+    .team-intro {
+      p {
+        font-size: 1rem;
+        padding: 0 20px;
+      }
+    }
+  }
+
+  .employees-section {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    padding: 0 24px 32px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .employee-card {
+    padding: 24px;
+
+    .employee-header {
+      gap: 18px;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+
+      .employee-avatar {
+        width: 80px;
+        height: 80px;
+        border: 3px solid rgba(255, 255, 255, 0.4);
+
+        img {
+          width: 100%;
+          height: 100%;
+        }
+
+        ion-icon {
+          font-size: 3rem;
+        }
+      }
+
+      .employee-info {
+        .employee-name {
+          font-size: 1.5rem;
+          margin-bottom: 8px;
+        }
+
+        .employee-position {
+          font-size: 1rem;
+        }
+      }
+    }
+
+    .employee-details {
+      gap: 18px;
+      margin-bottom: 18px;
+
+      .detail-item {
+        gap: 14px;
+
+        ion-icon {
+          font-size: 1.5rem;
+        }
+
+        div {
+          strong {
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+          }
+
+          span {
+            font-size: 1rem;
+          }
+
+          .specialization-tags {
+            gap: 8px;
+            margin-top: 6px;
+
+            .tag {
+              padding: 5px 12px;
+              font-size: 0.85rem;
+            }
+          }
+
+          .skills-list {
+            gap: 8px;
+            margin-top: 6px;
+
+            .skill {
+              padding: 5px 12px;
+              font-size: 0.85rem;
+            }
+          }
+        }
+      }
+    }
+
+    .employee-bio {
+      padding-top: 18px;
+      margin-top: 6px;
+
+      p {
+        font-size: 0.95rem;
+      }
+    }
+  }
+}
+
+@media (min-width: 1024px) {
+  .about-section {
+    max-width: 1400px;
+    padding: 40px 32px;
+  }
+
+  .employees-section {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    padding: 0 32px 40px;
+    max-width: 1400px;
+  }
+
+  .employee-card {
+    padding: 28px;
+
+    .employee-header {
+      .employee-avatar {
+        width: 90px;
+        height: 90px;
+        border: 4px solid rgba(255, 255, 255, 0.5);
+
+        img {
+          width: 100%;
+          height: 100%;
+        }
+
+        ion-icon {
+          font-size: 3.5rem;
+        }
+      }
+
+      .employee-info {
+        .employee-name {
+          font-size: 1.6rem;
+        }
+
+        .employee-position {
+          font-size: 1.05rem;
+        }
+      }
+    }
+
+    .employee-details {
+      .detail-item {
+        div {
+          .specialization-tags .tag,
+          .skills-list .skill {
+            font-size: 0.9rem;
+            padding: 6px 14px;
+          }
+        }
+      }
+    }
+
+    .employee-bio {
+      p {
+        font-size: 1rem;
+      }
+    }
+  }
+}
+
+@media (min-width: 1440px) {
+  .about-section {
+    max-width: 1600px;
+    padding: 48px 40px;
+  }
+
+  .employees-section {
+    max-width: 1600px;
+    padding: 0 40px 48px;
+    gap: 32px;
+  }
+
+  .employee-card {
+    padding: 32px;
+
+    .employee-header {
+      .employee-avatar {
+        width: 100px;
+        height: 100px;
+        border: 4px solid rgba(255, 255, 255, 0.6);
+
+        img {
+          width: 100%;
+          height: 100%;
+        }
+
+        ion-icon {
+          font-size: 4rem;
+        }
+      }
+
+      .employee-info {
+        .employee-name {
+          font-size: 1.8rem;
+        }
+
+        .employee-position {
+          font-size: 1.1rem;
+        }
+      }
+    }
+  }
+}
+
+// Responsive Design - General
+@media (min-width: 768px) {
+  .about-hero {
+    padding: 70px 40px 50px;
+
+    .hero-content {
+      .hero-title {
+        font-size: 2.8rem;
+      }
+
+      .hero-subtitle {
+        font-size: 1.25rem;
+      }
+    }
+  }
+
+  .about-section {
+    padding: 32px 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .info-card {
+    margin-bottom: 24px;
+    
+    ion-card-header {
+      padding: 24px 24px 16px;
+    }
+
+    ion-card-content {
+      padding: 16px 24px 24px;
+    }
+  }
+
+  .contact-item {
+    padding: 18px 0;
+    gap: 20px;
+
+    ion-icon {
+      font-size: 1.6rem;
+    }
+
+    div {
+      strong {
+        font-size: 0.95rem;
+      }
+
+      p {
+        font-size: 1rem;
+      }
+    }
+  }
+
+  .hours-item {
+    padding: 16px 0;
+
+    .day, .time {
+      font-size: 1rem;
+    }
+  }
+
+  .social-item {
+    padding: 16px 0;
+
+    ion-icon {
+      font-size: 2rem;
+    }
+
+    span {
+      font-size: 1rem;
+    }
+  }
+
+  .mission-list {
+    li {
+      padding: 14px 0;
+      gap: 14px;
+
+      ion-icon {
+        font-size: 1.4rem;
+      }
+
+      span {
+        font-size: 1rem;
+      }
+    }
+  }
+
+  .vision-text {
+    font-size: 1rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .about-section {
+    max-width: 1400px;
+    padding: 40px 32px;
+  }
+
+  .info-card {
+    ion-card-header {
+      padding: 28px 28px 20px;
+    }
+
+    ion-card-content {
+      padding: 20px 28px 28px;
+    }
+  }
+}
+
+@media (min-width: 1440px) {
+  .about-section {
+    max-width: 1600px;
+    padding: 48px 40px;
+  }
+}
+

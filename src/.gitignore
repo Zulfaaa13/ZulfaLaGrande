@@ -1,0 +1,20 @@
+node_modules/
+www/
+.angular/
+*.log
+.DS_Store
+Thumbs.db
+
+# API
+zulfa-booking-api/error.log
+zulfa-booking-api/uploads/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Build
+platforms/
+plugins/

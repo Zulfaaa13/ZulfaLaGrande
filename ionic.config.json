@@ -1,0 +1,7 @@
+{
+  "name": "ZulfaLaGrande",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

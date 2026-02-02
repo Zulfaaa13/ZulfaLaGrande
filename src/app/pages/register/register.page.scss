@@ -1,0 +1,92 @@
+// Use same styles as login for consistency
+$primary-pink: #FF4081;
+$bg-color: #FAFAFA;
+$text-dark: #2D3436;
+
+.login-content {
+    --background: #FFFFFF;
+}
+
+.login-container {
+    padding: 40px 24px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    .header-section {
+        margin-bottom: 30px; // Slightly less than login due to more fields
+        text-align: center;
+
+        .logo-container {
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+
+            .logo {
+                width: 80px;
+                height: auto;
+                object-fit: contain;
+            }
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: $text-dark;
+            margin-bottom: 8px;
+        }
+
+        p {
+            color: #888;
+            font-size: 1rem;
+            margin: 0;
+        }
+    }
+
+    .form-section {
+        .custom-input {
+            --background: #F8F9FA;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            --padding-start: 16px;
+
+            ion-icon {
+                color: #BDBDBD;
+                margin-right: 8px;
+            }
+
+            ion-input {
+                --placeholder-color: #BDBDBD;
+                --color: #333;
+                font-weight: 500;
+            }
+        }
+
+        .login-btn {
+            --background: linear-gradient(135deg, #FF4081 0%, #FF80AB 100%);
+            --border-radius: 50px;
+            --box-shadow: 0 10px 20px rgba(255, 64, 129, 0.3);
+            height: 50px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-top: 16px;
+            margin-bottom: 24px;
+        }
+
+        .register-link {
+            text-align: center;
+
+            p {
+                color: #888;
+                font-size: 0.95rem;
+
+                span {
+                    color: $primary-pink;
+                    font-weight: 700;
+                    margin-left: 4px;
+                }
+            }
+        }
+    }
+}

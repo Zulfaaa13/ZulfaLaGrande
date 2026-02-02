@@ -1,0 +1,566 @@
+// Pink Theme Colors
+$primary-pink: #FF69B4;
+$light-pink: #FFB6C1;
+$dark-pink: #FF1493;
+$pink-gradient-start: #FFB6C1;
+$pink-gradient-end: #FF69B4;
+$text-light: #FFFFFF;
+$text-dark: #1A1A1A;
+$text-medium: #4A4A4A;
+$card-bg: #FFFFFF;
+$shadow-pink: rgba(255, 105, 180, 0.15);
+$border-light: #E8E8E8;
+$error-red: #eb445a;
+$success-green: #2dd36f;
+
+.header-pink {
+  --background: transparent;
+  
+  .toolbar-pink {
+    --background: linear-gradient(135deg, $pink-gradient-start 0%, $pink-gradient-end 100%);
+    --color: $text-light;
+    --opacity: 1;
+    --border-width: 0;
+    box-shadow: 0 2px 8px rgba(255, 105, 180, 0.15);
+    background: linear-gradient(135deg, $pink-gradient-start 0%, $pink-gradient-end 100%);
+    opacity: 1;
+  }
+
+  .title-pink {
+    font-weight: 600;
+    font-size: 1.2rem;
+    letter-spacing: 0.5px;
+    color: $text-light !important;
+    opacity: 1 !important;
+  }
+
+  .header-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    opacity: 1;
+
+    .header-icon {
+      font-size: 1.5rem;
+      color: $text-light !important;
+      opacity: 1 !important;
+    }
+
+    span {
+      color: $text-light !important;
+      font-weight: 600;
+      opacity: 1 !important;
+    }
+  }
+}
+
+.content-pink {
+  --background: linear-gradient(180deg, #FFF5F8 0%, #FFE8ED 50%, #FFE4E1 100%);
+}
+
+.booking-container {
+  padding: 24px 16px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.booking-header {
+  text-align: center;
+  margin-bottom: 32px;
+
+  .booking-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: $text-dark;
+    margin: 0 0 12px 0;
+    letter-spacing: 0.3px;
+
+    .title-icon {
+      color: $primary-pink;
+      font-size: 1.9rem;
+    }
+  }
+
+  .booking-subtitle {
+    color: $text-medium;
+    font-size: 0.95rem;
+    margin: 0;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+}
+
+.booking-form {
+  .form-card {
+    margin: 0 0 24px 0;
+    border-radius: 20px;
+    box-shadow: 0 2px 12px $shadow-pink;
+    background: $card-bg;
+    border: 1px solid rgba(255, 182, 193, 0.2);
+    overflow: visible;
+
+    ion-card-content {
+      padding: 24px 20px;
+    }
+  }
+
+  .form-item {
+    --background: transparent;
+    --padding-start: 0;
+    --padding-end: 0;
+    --inner-padding-end: 0;
+    --inner-padding-start: 0;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    background: rgba(255, 182, 193, 0.05);
+    padding: 12px;
+    border: 1px solid rgba(255, 182, 193, 0.2);
+    transition: all 0.3s ease;
+
+    &:focus-within {
+      border-color: $primary-pink;
+      box-shadow: 0 0 0 3px rgba(255, 105, 180, 0.1);
+    }
+
+    &.item-has-focus {
+      border-color: $primary-pink;
+    }
+    
+    // Pastikan label tidak berubah warna saat error
+    ion-label {
+      color: $text-dark !important;
+      --color: $text-dark !important;
+    }
+    
+    // Fix untuk item dengan error state
+    &.item-has-error {
+      border-color: $error-red;
+      
+      ion-label {
+        color: $text-dark !important;
+        --color: $text-dark !important;
+      }
+    }
+  }
+
+  .form-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: $text-dark !important;
+    --color: $text-dark !important;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    .label-icon {
+      font-size: 1.1rem;
+      color: $primary-pink !important;
+    }
+
+    .required {
+      color: $error-red !important;
+      margin-left: 2px;
+    }
+    
+    // Pastikan label tetap terlihat
+    span, ion-icon {
+      color: inherit !important;
+    }
+  }
+
+  .form-input,
+  .form-select,
+  .form-textarea,
+  .form-datetime {
+    --padding-start: 12px;
+    --padding-end: 12px;
+    --padding-top: 12px;
+    --padding-bottom: 12px;
+    font-size: 1rem;
+    color: $text-dark !important;
+    --color: $text-dark !important;
+    border-radius: 8px;
+    background: $card-bg;
+    border: 1px solid $border-light;
+    margin-top: 8px;
+
+    &.invalid {
+      border-color: $error-red;
+      color: $text-dark !important;
+      --color: $text-dark !important;
+    }
+    
+    // Pastikan text tetap hitam
+    input, textarea {
+      color: $text-dark !important;
+    }
+  }
+  
+  // Styling khusus untuk ion-datetime
+  .form-datetime {
+    width: 100%;
+    cursor: pointer;
+    
+    &::part(text) {
+      color: $text-dark !important;
+    }
+    
+    &::part(placeholder) {
+      color: rgba(74, 74, 74, 0.5) !important;
+    }
+    
+    &.invalid {
+      &::part(text) {
+        color: $text-dark !important;
+      }
+    }
+  }
+  
+  // Fix untuk ion-input dan ion-textarea
+  ion-input, ion-textarea {
+    --color: $text-dark !important;
+    color: $text-dark !important;
+    
+    &.invalid {
+      --color: $text-dark !important;
+      color: $text-dark !important;
+    }
+    
+    input, textarea {
+      color: $text-dark !important;
+      --color: $text-dark !important;
+    }
+    
+    // Fix untuk native input
+    input::placeholder {
+      color: rgba(74, 74, 74, 0.5) !important;
+      opacity: 1;
+    }
+  }
+  
+  // Fix khusus untuk ion-item dengan error
+  .form-item {
+    &.item-has-error,
+    &.item-has-focus.item-has-error {
+      ion-label {
+        color: $text-dark !important;
+        --color: $text-dark !important;
+      }
+      
+      ion-input,
+      ion-textarea,
+      ion-select {
+        --color: $text-dark !important;
+        color: $text-dark !important;
+        
+        input,
+        textarea {
+          color: $text-dark !important;
+        }
+      }
+    }
+  }
+
+  .form-textarea {
+    min-height: 100px;
+  }
+
+  .datetime-button {
+    margin-top: 8px;
+    width: 100%;
+
+    ion-button {
+      --background: $card-bg;
+      --color: $text-dark;
+      --border-color: $border-light;
+      --border-width: 1px;
+      --border-style: solid;
+      --border-radius: 8px;
+      width: 100%;
+      justify-content: flex-start;
+      text-transform: none;
+      font-size: 1rem;
+      padding: 12px;
+    }
+  }
+
+  .error-message {
+    color: $error-red !important;
+    font-size: 0.8rem;
+    margin-top: -16px;
+    margin-bottom: 16px;
+    margin-left: 12px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  
+  .info-message {
+    color: $primary-pink !important;
+    font-size: 0.8rem;
+    margin-top: -16px;
+    margin-bottom: 16px;
+    margin-left: 12px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    
+    ion-icon {
+      font-size: 1rem;
+      color: $primary-pink !important;
+    }
+    align-items: center;
+    gap: 4px;
+    font-weight: 500;
+    background: rgba(235, 68, 90, 0.05);
+    padding: 6px 10px;
+    border-radius: 6px;
+    border-left: 3px solid $error-red;
+
+    &::before {
+      content: '⚠';
+      font-size: 0.9rem;
+      margin-right: 2px;
+    }
+  }
+
+  .submit-container {
+    margin-top: 40px;
+    padding: 0 4px 24px;
+    position: relative;
+    
+    // Decorative element
+    &::before {
+      content: '';
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, transparent 0%, $primary-pink 50%, transparent 100%);
+      border-radius: 2px;
+      opacity: 0.5;
+    }
+  }
+
+  .submit-button {
+    --background: linear-gradient(135deg, $primary-pink 0%, $dark-pink 100%);
+    --background-activated: linear-gradient(135deg, $dark-pink 0%, #C71585 100%);
+    --color: $text-light !important;
+    --border-radius: 16px;
+    --padding-top: 18px;
+    --padding-bottom: 18px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    text-transform: none;
+    letter-spacing: 0.5px;
+    margin: 0;
+    position: relative;
+    overflow: visible;
+    box-shadow: 0 4px 20px rgba(255, 105, 180, 0.35),
+                0 2px 8px rgba(255, 105, 180, 0.25);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    min-height: 56px;
+    width: 100%;
+    opacity: 1 !important;
+    background: linear-gradient(135deg, $primary-pink 0%, $dark-pink 100%) !important;
+    color: $text-light !important;
+
+    // Shine effect
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, 
+        transparent 0%, 
+        rgba(255, 255, 255, 0.3) 50%, 
+        transparent 100%);
+      transition: left 0.5s ease;
+      z-index: 1;
+    }
+
+    &:hover::before {
+      left: 100%;
+    }
+
+    &:active::before {
+      left: 100%;
+    }
+
+    &:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 12px rgba(255, 105, 180, 0.3),
+                  0 1px 4px rgba(255, 105, 180, 0.2);
+      background: linear-gradient(135deg, $dark-pink 0%, #C71585 100%) !important;
+    }
+
+    &:not([disabled]) {
+      opacity: 1 !important;
+      background: linear-gradient(135deg, $primary-pink 0%, $dark-pink 100%) !important;
+      color: $text-light !important;
+      cursor: pointer;
+    }
+
+    &[disabled] {
+      --background: linear-gradient(135deg, 
+        rgba(255, 105, 180, 0.5) 0%, 
+        rgba(255, 20, 147, 0.5) 100%);
+      --color: rgba(255, 255, 255, 0.7) !important;
+      opacity: 0.6 !important;
+      background: linear-gradient(135deg, 
+        rgba(255, 105, 180, 0.5) 0%, 
+        rgba(255, 20, 147, 0.5) 100%) !important;
+      color: rgba(255, 255, 255, 0.7) !important;
+      box-shadow: 0 2px 8px rgba(255, 105, 180, 0.15);
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .button-content {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      color: $text-light !important;
+    }
+
+    span {
+      color: $text-light !important;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    ion-icon {
+      font-size: 1.5rem;
+      margin: 0;
+      color: $text-light !important;
+    }
+    
+    ion-spinner {
+      --color: $text-light !important;
+      margin: 0;
+    }
+
+    .button-text {
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: $text-light !important;
+    }
+  }
+}
+
+.success-card {
+  margin: 24px 0 0 0;
+  border-radius: 20px;
+  box-shadow: 0 2px 12px rgba(45, 211, 111, 0.2);
+  background: $card-bg;
+  border: 2px solid rgba(45, 211, 111, 0.3);
+  animation: slideIn 0.5s ease-out;
+
+  ion-card-content {
+    padding: 32px 24px;
+  }
+
+  .success-content {
+    text-align: center;
+
+    .success-icon {
+      font-size: 4rem;
+      color: $success-green;
+      margin-bottom: 16px;
+      animation: scaleIn 0.5s ease-out;
+    }
+
+    h3 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: $text-dark;
+      margin: 0 0 12px 0;
+    }
+
+    p {
+      font-size: 1rem;
+      color: $text-medium;
+      margin: 0 0 24px 0;
+      line-height: 1.6;
+    }
+
+    .reset-button {
+      --border-color: $primary-pink;
+      --color: $primary-pink;
+      --border-radius: 12px;
+      text-transform: none;
+      font-weight: 600;
+    }
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+// Responsive Design
+@media (min-width: 768px) {
+  .booking-container {
+    padding: 32px 24px;
+  }
+
+  .booking-header {
+    .booking-title {
+      font-size: 1.8rem;
+    }
+
+    .booking-subtitle {
+      font-size: 1.05rem;
+    }
+  }
+
+  .form-card {
+    ion-card-content {
+      padding: 32px 28px;
+    }
+  }
+}
+
+@media (max-width: 360px) {
+  .booking-header {
+    .booking-title {
+      font-size: 1.4rem;
+    }
+  }
+
+  .form-item {
+    padding: 10px;
+  }
+}
+

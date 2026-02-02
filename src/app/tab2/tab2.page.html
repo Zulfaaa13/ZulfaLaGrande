@@ -1,0 +1,205 @@
+<ion-header [translucent]="false" class="header-pink">
+  <ion-toolbar class="toolbar-pink">
+    <ion-title class="title-pink">
+      <div class="header-content">
+        <ion-icon name="cut-outline" class="header-icon"></ion-icon>
+        <span>Layanan</span>
+      </div>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="content-pink">
+  <!-- Services Section -->
+  <div class="services-container">
+    <div class="section-header">
+      <h2 class="section-title">
+        <ion-icon name="cut-outline" class="section-icon"></ion-icon>
+        Layanan Kami
+      </h2>
+      <p class="section-subtitle">Pilih layanan yang sesuai dengan kebutuhanmu</p>
+    </div>
+
+    <!-- Category Filter -->
+    <div class="category-filter">
+      <ion-button [class.active]="selectedCategory === 'all'" (click)="selectedCategory = 'all'" fill="clear"
+        class="filter-btn">
+        Semua
+      </ion-button>
+      <ion-button *ngFor="let cat of categories" [class.active]="selectedCategory === cat.id"
+        (click)="selectedCategory = cat.id" fill="clear" class="filter-btn">
+        <ion-icon [name]="cat.icon"></ion-icon>
+        {{ cat.name }}
+      </ion-button>
+    </div>
+
+    <div class="services-grid">
+      <ion-card *ngFor="let service of filteredServices" class="service-card" (click)="bookService(service)">
+        <div class="service-image-wrapper">
+          <img [src]="service.image" [alt]="service.name" class="service-image" (error)="onImageError($event)" />
+          <div class="service-image-overlay">
+            <ion-icon [name]="service.icon" class="service-icon-overlay"></ion-icon>
+          </div>
+        </div>
+        <ion-card-header>
+          <ion-card-title class="service-title">{{ service.name }}</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <p class="service-description">{{ service.description }}</p>
+          <div class="service-footer">
+            <div class="service-price">{{ service.price }}</div>
+            <div class="service-duration">
+              <ion-icon name="time-outline"></ion-icon>
+              <span>{{ service.duration }}</span>
+            </div>
+          </div>
+
+          <!-- Rating Summary -->
+          <div class="rating-summary" (click)="$event.stopPropagation(); openReviewsModal(service)">
+            <div class="rating-stars">
+              <div class="stars">
+                <ion-icon *ngFor="let star of getStars(service.averageRating); let i = index"
+                  [name]="star === 1 ? 'star' : (star === 0.5 ? 'star-half' : 'star-outline')"
+                  class="star-icon"></ion-icon>
+              </div>
+              <span class="rating-value" *ngIf="service.averageRating > 0">{{ service.averageRating.toFixed(1) }}</span>
+              <span class="no-rating" *ngIf="service.averageRating === 0">Belum ada rating</span>
+            </div>
+            <div class="review-count">
+              <ion-icon name="chatbubbles-outline"></ion-icon>
+              <span>{{ service.totalReviews }} review</span>
+            </div>
+            <ion-icon name="chevron-forward-outline" class="expand-icon"></ion-icon>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  </div>
+
+  <!-- Bottom Spacing -->
+  <div class="bottom-spacing"></div>
+</ion-content>
+
+<!-- Reviews Modal -->
+<ion-modal [isOpen]="isModalOpen" (didDismiss)="closeReviewsModal()">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar class="modal-toolbar">
+        <ion-title>
+          <div class="modal-title-content">
+            <ion-icon name="chatbubbles-outline"></ion-icon>
+            <span>Review & Komentar</span>
+          </div>
+        </ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="closeReviewsModal()">
+            <ion-icon name="close"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content class="modal-content" *ngIf="selectedService">
+      <div class="modal-service-info">
+        <h2 class="modal-service-name">{{ selectedService.name }}</h2>
+        <div class="modal-rating-summary">
+          <div class="stars">
+            <ion-icon *ngFor="let star of getStars(selectedService.averageRating); let i = index"
+              [name]="star === 1 ? 'star' : (star === 0.5 ? 'star-half' : 'star-outline')" class="star-icon"></ion-icon>
+          </div>
+          <span class="rating-value" *ngIf="selectedService.averageRating > 0">{{
+            selectedService.averageRating.toFixed(1) }}</span>
+          <span class="no-rating" *ngIf="selectedService.averageRating === 0">Belum ada rating</span>
+          <span class="review-count-text">({{ selectedService.totalReviews }} review)</span>
+        </div>
+      </div>
+
+      <!-- Existing Reviews -->
+      <div class="reviews-list" *ngIf="selectedService.reviews.length > 0">
+        <div class="review-item" *ngFor="let review of selectedService.reviews">
+          <div class="review-header">
+            <div class="reviewer-info">
+              <div class="reviewer-avatar">
+                <ion-icon name="person-circle-outline"></ion-icon>
+              </div>
+              <div class="reviewer-details">
+                <h4 class="reviewer-name">{{ review.userName }}</h4>
+                <div class="review-rating">
+                  <div class="stars">
+                    <ion-icon *ngFor="let star of getStars(review.rating); let i = index"
+                      [name]="star === 1 ? 'star' : (star === 0.5 ? 'star-half' : 'star-outline')"
+                      class="star-icon"></ion-icon>
+                  </div>
+                  <span class="review-date">{{ review.date }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="review-text">{{ review.review }}</p>
+
+          <!-- Comments on Review -->
+          <div class="comments-section" *ngIf="review.comments.length > 0">
+            <div class="comment-item" *ngFor="let comment of review.comments">
+              <div class="comment-avatar">
+                <ion-icon name="person-outline"></ion-icon>
+              </div>
+              <div class="comment-content">
+                <div class="comment-header">
+                  <strong class="commenter-name">{{ comment.userName }}</strong>
+                  <span class="comment-date">{{ comment.date }}</span>
+                </div>
+                <p class="comment-text">{{ comment.comment }}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Add Comment Form -->
+          <div class="add-comment-form">
+            <ion-item class="comment-input-item">
+              <ion-textarea [(ngModel)]="newComment[review.id]" placeholder="Tulis komentar..." rows="2"
+                class="comment-textarea"></ion-textarea>
+            </ion-item>
+            <ion-button fill="clear" size="small" (click)="submitComment(review)"
+              [disabled]="!newComment[review.id] || !newComment[review.id].trim()" class="submit-comment-btn">
+              <ion-icon name="send-outline" slot="start"></ion-icon>
+              Kirim
+            </ion-button>
+          </div>
+        </div>
+      </div>
+
+      <!-- No Reviews Message -->
+      <div class="no-reviews" *ngIf="selectedService.reviews.length === 0">
+        <ion-icon name="chatbubbles-outline"></ion-icon>
+        <p>Belum ada review. Jadilah yang pertama memberikan review!</p>
+      </div>
+
+      <!-- Add Review Form -->
+      <div class="add-review-form">
+        <h3 class="form-title">Tulis Review</h3>
+        <ion-item class="form-item">
+          <ion-label position="stacked">Nama</ion-label>
+          <ion-input [(ngModel)]="newReview.userName" placeholder="Masukkan nama Anda"></ion-input>
+        </ion-item>
+
+        <div class="rating-input">
+          <ion-label>Rating</ion-label>
+          <div class="rating-stars-input">
+            <ion-icon *ngFor="let i of [1,2,3,4,5]" [name]="i <= newReview.rating ? 'star' : 'star-outline'"
+              (click)="setRating(i)" class="rating-star-input"></ion-icon>
+          </div>
+        </div>
+
+        <ion-item class="form-item">
+          <ion-label position="stacked">Review</ion-label>
+          <ion-textarea [(ngModel)]="newReview.review" placeholder="Bagikan pengalaman Anda..." rows="4"></ion-textarea>
+        </ion-item>
+
+        <ion-button expand="block" (click)="submitReview()"
+          [disabled]="!newReview.userName.trim() || !newReview.review.trim()" class="submit-review-btn">
+          <ion-icon name="checkmark-circle-outline" slot="start"></ion-icon>
+          Kirim Review
+        </ion-button>
+      </div>
+    </ion-content>
+  </ng-template>
+</ion-modal>

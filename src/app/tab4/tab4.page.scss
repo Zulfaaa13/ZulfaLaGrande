@@ -1,0 +1,389 @@
+// Pink Theme Colors
+$primary-pink: #FF69B4;
+$light-pink: #FFB6C1;
+$dark-pink: #FF1493;
+$pink-gradient-start: #FFB6C1;
+$pink-gradient-end: #FF69B4;
+$text-light: #FFFFFF;
+$text-dark: #1A1A1A;
+$text-medium: #4A4A4A;
+$card-bg: #FFFFFF;
+$shadow-pink: rgba(255, 105, 180, 0.15);
+$border-light: #E8E8E8;
+
+.header-pink {
+  --background: transparent;
+  
+  .toolbar-pink {
+    --background: linear-gradient(135deg, $pink-gradient-start 0%, $pink-gradient-end 100%);
+    --color: $text-light;
+    --opacity: 1;
+    --border-width: 0;
+    box-shadow: 0 2px 8px rgba(255, 105, 180, 0.15);
+    background: linear-gradient(135deg, $pink-gradient-start 0%, $pink-gradient-end 100%);
+    opacity: 1;
+  }
+
+  .title-pink {
+    font-weight: 600;
+    font-size: 1.2rem;
+    letter-spacing: 0.5px;
+    color: $text-light !important;
+    opacity: 1 !important;
+  }
+
+  .header-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    opacity: 1;
+
+    .header-icon {
+      font-size: 1.5rem;
+      color: $text-light !important;
+      opacity: 1 !important;
+    }
+
+    span {
+      color: $text-light !important;
+      font-weight: 600;
+      opacity: 1 !important;
+    }
+  }
+}
+
+.content-pink {
+  --background: linear-gradient(180deg, #FFF5F8 0%, #FFE8ED 50%, #FFE4E1 100%);
+}
+
+// Filter Section
+.filter-section {
+  padding: 16px;
+  background: $card-bg;
+  border-bottom: 1px solid $border-light;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+
+  .filter-segment {
+    --background: rgba(255, 182, 193, 0.1);
+    --indicator-color: $primary-pink;
+    border-radius: 12px;
+    padding: 4px;
+    background: rgba(255, 182, 193, 0.1);
+
+    ion-segment-button {
+      --color: $text-dark;
+      --color-checked: $primary-pink;
+      --indicator-color: $primary-pink;
+      --background-checked: rgba(255, 105, 180, 0.15);
+      --background-hover: rgba(255, 105, 180, 0.1);
+      font-weight: 500;
+      text-transform: none;
+      min-height: 36px;
+      transition: all 0.2s ease;
+      
+      // Pastikan teks terlihat
+      color: $text-dark;
+      
+      ion-label {
+        color: $text-dark;
+        font-size: 0.9rem;
+        font-weight: 500;
+        opacity: 1;
+      }
+      
+      // State checked
+      &.segment-button-checked {
+        --color: $primary-pink;
+        background: rgba(255, 105, 180, 0.15);
+        
+        ion-label {
+          color: $primary-pink;
+          font-weight: 600;
+          opacity: 1;
+        }
+      }
+      
+      // Hover state
+      &:hover {
+        --background-hover: rgba(255, 105, 180, 0.1);
+        
+        ion-label {
+          color: $text-dark;
+          opacity: 1;
+        }
+      }
+      
+      // Active state
+      &:active {
+        opacity: 0.8;
+      }
+    }
+  }
+}
+
+// Loading State
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+
+  ion-spinner {
+    --color: $primary-pink;
+    margin-bottom: 16px;
+  }
+
+  p {
+    color: $text-medium;
+    font-size: 0.95rem;
+    margin: 0;
+  }
+}
+
+// Empty State
+.empty-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+
+  .empty-icon {
+    font-size: 5rem;
+    color: $primary-pink;
+    margin-bottom: 24px;
+    opacity: 0.6;
+  }
+
+  h3 {
+    font-size: 1.4rem;
+    color: $text-dark;
+    margin: 0 0 12px 0;
+    font-weight: 600;
+  }
+
+  p {
+    font-size: 1rem;
+    color: $text-medium;
+    margin: 0 0 24px 0;
+    line-height: 1.5;
+    max-width: 300px;
+  }
+
+  .empty-button {
+    --border-color: $primary-pink;
+    --color: $primary-pink;
+    --border-radius: 12px;
+    text-transform: none;
+    font-weight: 600;
+  }
+}
+
+// Bookings Container
+.bookings-container {
+  padding: 16px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+// Booking Card
+.booking-card {
+  margin: 0 0 16px 0;
+  border-radius: 20px;
+  box-shadow: 0 2px 12px $shadow-pink;
+  background: $card-bg;
+  border: 1px solid rgba(255, 182, 193, 0.2);
+  overflow: hidden;
+  transition: all 0.3s ease;
+
+  &:active {
+    transform: scale(0.98);
+    box-shadow: 0 1px 6px $shadow-pink;
+  }
+
+  &.booked {
+    border-left: 4px solid $primary-pink;
+  }
+
+  &.in-progress {
+    border-left: 4px solid #ffc409;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  &.completed {
+    border-left: 4px solid #2dd36f;
+  }
+  
+  @keyframes pulse {
+    0%, 100% {
+      box-shadow: 0 2px 12px $shadow-pink;
+    }
+    50% {
+      box-shadow: 0 2px 20px rgba(255, 196, 9, 0.4);
+    }
+  }
+
+  ion-card-content {
+    padding: 20px;
+  }
+
+  .booking-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+    gap: 12px;
+
+    .booking-info {
+      flex: 1;
+      min-width: 0;
+
+      .booking-service {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: $text-dark;
+        margin: 0 0 8px 0;
+        line-height: 1.3;
+      }
+
+      .booking-date-time {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.9rem;
+        color: $text-medium;
+        flex-wrap: wrap;
+
+        ion-icon {
+          font-size: 1rem;
+          color: $primary-pink;
+        }
+
+        span {
+          color: $text-medium;
+          
+          &.estimated-end {
+            color: #ffc409;
+            font-weight: 600;
+            margin-left: 4px;
+          }
+        }
+      }
+    }
+
+    .status-badge {
+      font-weight: 600;
+      font-size: 0.75rem;
+      padding: 6px 12px;
+      border-radius: 12px;
+      flex-shrink: 0;
+    }
+  }
+
+  .booking-details {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding: 16px;
+    background: rgba(255, 182, 193, 0.05);
+    border-radius: 12px;
+
+    .detail-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: $text-dark;
+
+      ion-icon {
+        font-size: 1.1rem;
+        color: $primary-pink;
+        margin-top: 2px;
+        flex-shrink: 0;
+      }
+
+      span {
+        flex: 1;
+        word-break: break-word;
+        line-height: 1.5;
+
+        &.catatan-text {
+          font-style: italic;
+          color: $text-medium;
+        }
+      }
+    }
+  }
+
+  .booking-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 12px;
+    border-top: 1px solid $border-light;
+    font-size: 0.8rem;
+    color: $text-medium;
+
+    .booking-id {
+      font-weight: 600;
+      color: $text-dark;
+    }
+
+    .booking-date-created {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+
+      ion-icon {
+        font-size: 0.9rem;
+      }
+    }
+  }
+}
+
+// Responsive Design
+@media (min-width: 768px) {
+  .bookings-container {
+    padding: 24px;
+  }
+
+  .booking-card {
+    ion-card-content {
+      padding: 24px;
+    }
+  }
+}
+
+@media (max-width: 360px) {
+  .filter-section {
+    padding: 12px;
+
+    .filter-segment {
+      ion-segment-button {
+        font-size: 0.8rem;
+        min-height: 32px;
+      }
+    }
+  }
+
+  .booking-card {
+    .booking-header {
+      flex-direction: column;
+      align-items: flex-start;
+
+      .status-badge {
+        align-self: flex-start;
+      }
+    }
+  }
+}
+
+

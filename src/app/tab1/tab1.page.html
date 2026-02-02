@@ -1,0 +1,237 @@
+<ion-header class="ion-no-border header-modern">
+  <ion-toolbar class="toolbar-modern">
+    <div class="header-container">
+      <div class="user-greeting" *ngIf="user; else guestGreeting">
+        <span class="greeting-subtitle">Selamat Pagi,</span>
+        <h2 class="greeting-title">{{ user.full_name }}</h2>
+      </div>
+      <ng-template #guestGreeting>
+        <div class="user-greeting">
+          <span class="greeting-subtitle">Welcome to</span>
+          <h2 class="greeting-title">Zulfa La Grande</h2>
+        </div>
+      </ng-template>
+
+      <div class="header-actions">
+        <ng-container *ngIf="user">
+          <ion-button fill="clear" class="notification-btn" id="notification-trigger">
+            <ion-icon name="notifications-outline" slot="icon-only"></ion-icon>
+            <span class="badge"></span>
+          </ion-button>
+
+          <ion-popover trigger="notification-trigger" triggerAction="click" class="notification-popover">
+            <ng-template>
+              <ion-content class="ion-no-padding">
+                <div class="popover-header">
+                  <h3>Notifications</h3>
+                  <span class="mark-read">Mark all read</span>
+                </div>
+                <ion-list lines="full">
+                  <ion-item button detail="false" class="notification-item unread">
+                    <div class="notif-icon-wrapper promo">
+                      <ion-icon name="pricetag"></ion-icon>
+                    </div>
+                    <div class="notif-content">
+                      <h4>Promo Spesial 50%</h4>
+                      <p>Dapatkan diskon 50% untuk semua treatment hari ini!</p>
+                      <span class="notif-time">Baru saja</span>
+                    </div>
+                    <div class="unread-dot"></div>
+                  </ion-item>
+
+                  <ion-item button detail="false" class="notification-item">
+                    <div class="notif-icon-wrapper booking">
+                      <ion-icon name="calendar"></ion-icon>
+                    </div>
+                    <div class="notif-content">
+                      <h4>Booking Berhasil</h4>
+                      <p>Jadwal potong rambut Anda telah terkonfirmasi.</p>
+                      <span class="notif-time">1 jam yang lalu</span>
+                    </div>
+                  </ion-item>
+
+                  <ion-item button detail="false" class="notification-item">
+                    <div class="notif-icon-wrapper system">
+                      <ion-icon name="information-circle"></ion-icon>
+                    </div>
+                    <div class="notif-content">
+                      <h4>Selamat Datang!</h4>
+                      <p>Terima kasih telah bergabung dengan Zulfa La Grande.</p>
+                      <span class="notif-time">1 hari yang lalu</span>
+                    </div>
+                  </ion-item>
+                </ion-list>
+              </ion-content>
+            </ng-template>
+          </ion-popover>
+
+          <div class="profile-avatar" id="profile-trigger">
+            <img *ngIf="user.avatar_url && user.avatar_url !== 'assets/images/default-avatar.png'"
+              [src]="user.avatar_url" alt="Profile" (error)="user.avatar_url = ''">
+
+            <ion-icon *ngIf="!user.avatar_url || user.avatar_url === 'assets/images/default-avatar.png'"
+              name="person-circle" color="medium"></ion-icon>
+          </div>
+
+          <ion-popover trigger="profile-trigger" triggerAction="click">
+            <ng-template>
+              <ion-content class="ion-padding">
+                <ion-list lines="none">
+                  <ion-item button routerLink="/profile" detail="false">
+                    <ion-icon name="person-outline" slot="start"></ion-icon>
+                    <ion-label>Edit Profile</ion-label>
+                  </ion-item>
+                  <ion-item button (click)="logout()" detail="false" lines="none">
+                    <ion-icon name="log-out-outline" slot="start" color="danger"></ion-icon>
+                    <ion-label color="danger">Logout</ion-label>
+                  </ion-item>
+                </ion-list>
+              </ion-content>
+            </ng-template>
+          </ion-popover>
+        </ng-container>
+
+        <ng-container *ngIf="!user">
+          <ion-button routerLink="/login" fill="solid" size="small" color="primary" style="--border-radius: 20px;">
+            Login
+          </ion-button>
+        </ng-container>
+      </div>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="content-pink">
+  <!-- Hero Section -->
+  <!-- Hero Banner Section -->
+  <div class="hero-section-modern">
+    <swiper-container [pagination]="true" [autoplay]="true" class="hero-swiper">
+      <swiper-slide *ngFor="let banner of banners">
+        <div class="banner-card">
+          <img [src]="banner.image" [alt]="banner.title" class="banner-image">
+          <div class="banner-overlay">
+            <h2 class="banner-title">{{ banner.title }}</h2>
+            <p class="banner-subtitle">{{ banner.subtitle }}</p>
+            <ion-button fill="solid" color="light" class="banner-btn" routerLink="/tabs/tab2">
+              Book Now
+            </ion-button>
+          </div>
+        </div>
+      </swiper-slide>
+    </swiper-container>
+  </div>
+
+  <!-- Quick Actions -->
+  <!-- Categories Section -->
+  <div class="section-container">
+    <div class="section-header-modern">
+      <h3>Services</h3>
+      <span class="see-all" routerLink="/tabs/tab2">See All</span>
+    </div>
+    <div class="categories-scroll">
+      <div class="category-item" *ngFor="let category of categories" (click)="navigateToServices(category.id)">
+        <div class="category-icon">
+          <ion-icon [name]="category.icon"></ion-icon>
+        </div>
+        <span class="category-name">{{ category.name }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Promo/Action -->
+  <div class="quick-promo-card" routerLink="/tabs/tab3">
+    <div class="promo-content">
+      <div class="promo-text">
+        <h3>Book Your Visit</h3>
+        <p>Schedule your appointment today</p>
+      </div>
+      <div class="promo-icon">
+        <ion-icon name="calendar-outline"></ion-icon>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gallery Section -->
+  <div class="gallery-section">
+    <div class="section-header">
+      <div class="section-title">
+        <ion-icon name="images-outline" class="section-icon"></ion-icon>
+        <h3>Galeri</h3>
+      </div>
+      <p class="section-subtitle">Lihat hasil karya dan interior salon kami</p>
+    </div>
+
+    <!-- Category Filter -->
+    <div class="category-filter">
+      <ion-button [class.active]="selectedCategory === 'all'" (click)="selectedCategory = 'all'" fill="clear"
+        class="filter-btn">
+        Semua
+      </ion-button>
+      <ion-button [class.active]="selectedCategory === 'salon'" (click)="selectedCategory = 'salon'" fill="clear"
+        class="filter-btn">
+        <ion-icon name="business-outline"></ion-icon>
+        Salon
+      </ion-button>
+      <ion-button [class.active]="selectedCategory === 'customer'" (click)="selectedCategory = 'customer'" fill="clear"
+        class="filter-btn">
+        <ion-icon name="people-outline"></ion-icon>
+        Pelanggan
+      </ion-button>
+    </div>
+
+    <!-- Gallery Grid -->
+    <div class="gallery-grid">
+      <ion-card *ngFor="let image of filteredImages" class="gallery-card" [class.salon]="image.category === 'salon'"
+        [class.customer]="image.category === 'customer'">
+        <div class="image-wrapper">
+          <img [src]="image.src" [alt]="image.alt" class="gallery-image" (error)="onImageError($event)" />
+        </div>
+        <ion-card-content class="gallery-content">
+          <h3 class="gallery-title">{{ image.title }}</h3>
+          <p class="gallery-category">{{ image.category | titlecase }}</p>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  </div>
+
+  <!-- Testimonials Section -->
+  <div class="testimonials-section">
+    <div class="section-header">
+      <div class="section-title">
+        <ion-icon name="star-half-outline" class="section-icon"></ion-icon>
+        <h3>Testimoni Pelanggan</h3>
+      </div>
+      <p class="section-subtitle">Apa kata pelanggan tentang layanan kami</p>
+    </div>
+
+    <div class="testimonials-list">
+      <ion-card class="testimonial-card-modern" *ngFor="let testimonial of testimonials">
+        <div class="testimonial-image-wrapper">
+          <img [src]="testimonial.customerPhoto" [alt]="testimonial.customerName"
+            (error)="onTestimonialImageError($event)">
+        </div>
+        <ion-card-content class="testimonial-content">
+          <div class="customer-header">
+            <h3 class="customer-name">{{ testimonial.customerName }}</h3>
+            <span class="service-badge">{{ testimonial.service }}</span>
+          </div>
+
+          <div class="rating-stars">
+            <ion-icon name="star" *ngFor="let star of [1,2,3,4,5]"></ion-icon>
+            <span class="rating-number">5.0</span>
+          </div>
+
+          <p class="testimonial-text">"{{ testimonial.review }}"</p>
+
+          <div class="testimonial-footer">
+            <ion-icon name="time-outline"></ion-icon>
+            <span>{{ testimonial.date }}</span>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  </div>
+
+  <!-- Bottom Spacing -->
+  <div class="bottom-spacing"></div>
+</ion-content>
